@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>تحدي الفرق الكبير - أ/ عبد الرحمن عبد الله</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0b0f19 0%, #1e1b4b 100%);
+            --card-bg: #111827;
+            --text-main: #f9fafb;
+            --text-muted: #a5b4fc;
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --option-bg: #1f2937;
+            --option-border: #374151;
+            --status-bg: #182234;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+            --header-gradient: linear-gradient(90deg, #818cf8, #38bdf8);
+        }
+
+        body.theme-vibrant {
+            --bg-gradient: linear-gradient(135deg, #e0e7ff 0%, #f5f3ff 50%, #ecfdf5 100%);
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --text-main: #1e1b4b;
+            --text-muted: #4338ca;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --option-bg: #f8faff;
+            --option-border: #c7d2fe;
+            --status-bg: #eef2ff;
+            --shadow: 0 10px 25px rgba(79, 70, 229, 0.15);
+            --header-gradient: linear-gradient(90deg, #4f46e5, #06b6d4);
+        }
+
+        body.theme-light {
+            --bg-gradient: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --option-bg: #ffffff;
+            --option-border: #e2e8f0;
+            --status-bg: #f1f5f9;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --header-gradient: linear-gradient(90deg, #2563eb, #3b82f6);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+        }
+
+        .chem {
+            direction: ltr;
+            unicode-bidi: isolate;
+            display: inline-block;
+            font-weight: 700;
+            padding: 0 2px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 680px;
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 12px 14px;
+            box-shadow: var(--shadow);
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            gap: 6px;
+        }
+
+        .designer-mini {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            background: var(--status-bg);
+            padding: 3px 9px;
+            border-radius: 20px;
+            border: 1px solid var(--option-border);
+        }
+
+        .theme-switcher {
+            display: flex;
+            gap: 3px;
+            background: var(--status-bg);
+            padding: 3px;
+            border-radius: 20px;
+            border: 1px solid var(--option-border);
+        }
+
+        .theme-btn {
+            border: none;
+            background: none;
+            font-size: 0.7rem;
+            padding: 2px 7px;
+            border-radius: 15px;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .theme-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 1px dashed var(--option-border);
+            padding-bottom: 6px;
+            margin-bottom: 8px;
+        }
+
+        header h1 {
+            background: var(--header-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        .form-group {
+            background: var(--status-bg);
+            padding: 12px;
+            border-radius: 14px;
+            border: 1px solid var(--option-border);
+            text-align: center;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 4px;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .text-input, .members-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 2px solid var(--primary);
+            background: var(--card-bg);
+            color: var(--text-main);
+            font-size: 0.92rem;
+            text-align: center;
+            font-weight: bold;
+            outline: none;
+            margin-bottom: 8px;
+        }
+
+        .members-input {
+            min-height: 54px;
+            resize: none;
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .rules-card {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid var(--primary);
+            border-radius: 10px;
+            padding: 8px 10px;
+            margin-bottom: 10px;
+            text-align: right;
+            line-height: 1.45;
+            font-size: 0.82rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 12px;
+            font-size: 0.98rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--status-bg);
+            padding: 6px 10px;
+            border-radius: 10px;
+            margin-bottom: 6px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            border: 1px solid var(--option-border);
+        }
+
+        .badge-team { color: #38bdf8; max-width: 95px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .badge-score { color: #10b981; }
+        .badge-timer { color: #f59e0b; font-family: monospace; font-size: 0.9rem; }
+        .badge-timer.danger { color: #ef4444; animation: pulse 0.8s infinite; }
+        .badge-timer.frozen { color: #38bdf8; }
+        .badge-qnum { color: #a5b4fc; }
+
+        .powerups-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+            margin-bottom: 7px;
+        }
+
+        .power-btn {
+            background: var(--option-bg);
+            border: 1px solid var(--primary);
+            color: var(--text-main);
+            padding: 5px 3px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .power-btn.calc-open-btn {
+            background: #1e3a8a;
+            border-color: #38bdf8;
+            color: #e0f2fe;
+        }
+
+        .power-btn:disabled {
+            opacity: 0.38;
+            cursor: not-allowed;
+            border-color: var(--option-border);
+        }
+
+        .power-btn.active-double {
+            background: #b45309;
+            color: #fff;
+            border-color: #fbbf24;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: var(--option-border);
+            border-radius: 10px;
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            font-size: 0.92rem;
+            line-height: 1.5;
+            margin-bottom: 8px;
+            color: var(--text-main);
+            background: var(--status-bg);
+            padding: 9px 12px;
+            border-radius: 10px;
+            border-right: 4px solid var(--primary);
+            font-weight: 700;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .option-btn {
+            background: var(--option-bg);
+            border: 1.5px solid var(--option-border);
+            color: var(--text-main);
+            border-radius: 9px;
+            padding: 8px 10px;
+            font-size: 0.86rem;
+            cursor: pointer;
+            text-align: right;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            line-height: 1.3;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: var(--status-bg);
+        }
+
+        .option-btn.hidden-opt {
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .option-letter {
+            background: var(--status-bg);
+            border: 1px solid var(--option-border);
+            color: var(--primary);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 0.78rem;
+            flex-shrink: 0;
+        }
+
+        .option-btn.correct {
+            background: #064e3b !important;
+            border-color: #10b981 !important;
+            color: #ecfdf5 !important;
+        }
+
+        .option-btn.wrong {
+            background: #7f1d1d !important;
+            border-color: #ef4444 !important;
+            color: #fef2f2 !important;
+            animation: shake 0.3s;
+        }
+
+        .bottom-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .feedback-banner {
+            display: none;
+            padding: 6px 8px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        .btn-next {
+            background: #059669;
+            color: #ffffff;
+            border: none;
+            padding: 9px;
+            border-radius: 9px;
+            width: 100%;
+            font-size: 0.92rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: none;
+        }
+
+        .designer-footer {
+            margin-top: 8px;
+            padding-top: 6px;
+            border-top: 1px dashed var(--option-border);
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: bold;
+        }
+
+        /* الآلة الحاسبة العلمية المطورة */
+        .calculator-modal {
+            display: none;
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 315px;
+            max-width: 94vw;
+            background: var(--card-bg);
+            border: 2px solid #38bdf8;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            padding: 12px;
+        }
+
+        .calc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 0.88rem;
+            color: #38bdf8;
+        }
+
+        .calc-close {
+            background: #7f1d1d;
+            color: #fecaca;
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .calc-display {
+            width: 100%;
+            height: 44px;
+            background: var(--status-bg);
+            border: 1.5px solid var(--option-border);
+            border-radius: 10px;
+            margin-bottom: 8px;
+            text-align: left;
+            padding: 6px 10px;
+            font-size: 1.15rem;
+            font-family: monospace;
+            color: var(--text-main);
+            direction: ltr;
+        }
+
+        .fraction-box {
+            display: none;
+            background: var(--status-bg);
+            border: 1.5px solid #38bdf8;
+            border-radius: 10px;
+            padding: 8px;
+            margin-bottom: 8px;
+            direction: ltr;
+        }
+
+        .frac-input {
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--option-border);
+            color: var(--text-main);
+            text-align: center;
+            font-family: monospace;
+            font-size: 1rem;
+            padding: 4px;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .frac-input.active-part {
+            border-color: #fbbf24;
+            box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.25);
+        }
+
+        .frac-line {
+            height: 2px;
+            background: #38bdf8;
+            margin: 5px 0;
+        }
+
+        .calc-keys {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+            direction: ltr;
+        }
+
+        .calc-btn {
+            padding: 9px 0;
+            font-size: 0.98rem;
+            font-weight: bold;
+            border-radius: 8px;
+            border: 1px solid var(--option-border);
+            background: var(--status-bg);
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .calc-btn:active { transform: scale(0.95); }
+        .calc-btn.op { background: #312e81; color: #c7d2fe; font-size: 1.1rem; }
+        .calc-btn.sci { background: #0f766e; color: #ccfbf1; font-size: 0.85rem; }
+        .calc-btn.eq { background: #059669; color: white; font-size: 1.15rem; }
+        .calc-btn.clear { background: #991b1b; color: #fee2e2; }
+
+        /* بطاقة الفريق الختامية الفخمة */
+        .end-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .luxury-cert {
+            background: linear-gradient(145deg, #0f172a 0%, #1e1b4b 55%, #0f172a 100%);
+            border: 3px solid #f59e0b;
+            border-radius: 18px;
+            padding: 14px 12px;
+            margin-bottom: 10px;
+            color: #f8fafc;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .cert-inner-border {
+            border: 1px dashed rgba(245, 158, 11, 0.5);
+            border-radius: 12px;
+            padding: 10px;
+        }
+
+        .cert-game-title {
+            color: #fbbf24;
+            font-size: 1.08rem;
+            font-weight: 900;
+            margin-bottom: 3px;
+        }
+
+        .cert-sub {
+            font-size: 0.74rem;
+            color: #94a3b8;
+            margin-bottom: 7px;
+        }
+
+        .cert-team-box {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 10px;
+            padding: 7px 9px;
+            margin-bottom: 7px;
+        }
+
+        .cert-team-name {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: #38bdf8;
+        }
+
+        .cert-members {
+            font-size: 0.78rem;
+            color: #e2e8f0;
+            margin-top: 3px;
+            line-height: 1.35;
+        }
+
+        .final-score {
+            font-size: 1.65rem;
+            font-weight: 900;
+            color: #34d399;
+            margin: 3px 0;
+        }
+
+        .cert-stats {
+            font-size: 0.78rem;
+            color: #cbd5e1;
+            margin-bottom: 7px;
+        }
+
+        .cert-supervision {
+            border-top: 1px solid rgba(245, 158, 11, 0.35);
+            padding-top: 6px;
+            margin-top: 4px;
+        }
+
+        .cert-supervision-label {
+            font-size: 0.68rem;
+            color: #fbbf24;
+            font-weight: bold;
+        }
+
+        .cert-supervision-name {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-top: 1px;
+        }
+
+        .share-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .btn-share {
+            padding: 10px 8px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.82rem;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .btn-whatsapp-img { background: linear-gradient(135deg, #25d366, #128c7e); }
+        .btn-download-img { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+
+        .share-hint {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+            line-height: 1.4;
+        }
+
+        .hidden { display: none !important; }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+    </style>
+</head>
+<body class="theme-dark">
+
+    <div class="container">
+        <div>
+            <div class="top-bar">
+                <span class="designer-mini">أ/ عبد الرحمن عبد الله</span>
+                <div class="theme-switcher">
+                    <button class="theme-btn" id="btn-theme-vibrant" onclick="setTheme('vibrant')">ملون</button>
+                    <button class="theme-btn" id="btn-theme-light" onclick="setTheme('light')">أبيض</button>
+                    <button class="theme-btn active" id="btn-theme-dark" onclick="setTheme('dark')">داكن</button>
+                </div>
+            </div>
+
+            <!-- شاشة تسجيل الفريق -->
+            <div id="start-screen">
+                <header>
+                    <h1>🏆 تحدي الفرق الكبير - كيمياء (2ث)</h1>
+                </header>
+                <div class="form-group">
+                    <label for="team-name-input">🛡️ اسم الفريق:</label>
+                    <input type="text" id="team-name-input" class="text-input" placeholder="مثال: صقور الكيمياء / فريق الكوانتم">
+
+                    <label for="team-members-input">👥 أسماء أعضاء الفريق:</label>
+                    <textarea id="team-members-input" class="members-input" placeholder="اكتب أسماء الطلاب المشاركين في الفريق..."></textarea>
+
+                    <div class="rules-card">
+                        <strong>📋 نظام التحدي (المول + بنية الذرة):</strong>
+                        <ul style="margin-right: 18px; margin-top: 3px;">
+                            <li>التحدي <strong>12 سؤالاً</strong> من امتحانات السنوات السابقة (بترتيب مختلف لكل فريق).</li>
+                            <li>الوقت الإجمالي لجميع الأسئلة <strong>12 دقيقة</strong> + آلة حاسبة علمية مدمجة.</li>
+                            <li>لديكم <strong>3 وسائل مساعدة</strong> تُستخدم مرة واحدة طوال المسابقة.</li>
+                        </ul>
+                    </div>
+
+                    <button class="btn-primary" onclick="startQuiz()">🚀 ابدأ تحدي الفريق الآن</button>
+                </div>
+            </div>
+
+            <!-- شاشة اللعب -->
+            <div id="quiz-screen" class="hidden">
+                <div class="status-bar">
+                    <span class="badge-team">🛡️ <span id="display-team-name">الفريق</span></span>
+                    <span class="badge-qnum">📌 <span id="q-counter">1/12</span></span>
+                    <span class="badge-timer" id="timer-display">⏱️ 12:00</span>
+                    <span class="badge-score">🏆 <span id="score-val">0</span></span>
+                </div>
+
+                <div class="powerups-bar">
+                    <button class="power-btn" id="btn-5050" onclick="use5050()">🧪 حذف إجابتين</button>
+                    <button class="power-btn" id="btn-freeze" onclick="useFreeze()">❄️ تجميد دقيقة</button>
+                    <button class="power-btn" id="btn-double" onclick="useDouble()">⚡ ضربة معلم</button>
+                    <button class="power-btn calc-open-btn" onclick="toggleCalculator()">🧮 الآلة</button>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+
+                <div class="question-box" id="question-text">جارٍ التحميل...</div>
+
+                <div class="options-grid" id="options-container"></div>
+
+                <div class="bottom-controls">
+                    <div class="feedback-banner" id="feedback-banner"></div>
+                    <button class="btn-next" id="btn-next" onclick="nextQuestion()">السؤال التالي ⬅️</button>
+                </div>
+            </div>
+
+            <!-- شاشة شهادة الفريق -->
+            <div id="end-screen" class="end-screen">
+                <div class="luxury-cert" id="export-card">
+                    <div class="cert-inner-border">
+                        <div class="cert-game-title">🏆 تحدي الفرق الكبير - كيمياء (2ث)</div>
+                        <div class="cert-sub">شهادة نتيجة مسابقة المول وبنية الذرة</div>
+
+                        <div class="cert-team-box">
+                            <div class="cert-team-name" id="cert-team-name"></div>
+                            <div class="cert-members" id="cert-team-members"></div>
+                        </div>
+
+                        <div>
+                            <span class="final-score" id="final-score-val">0 نقطة</span>
+                        </div>
+                        <div class="cert-stats" id="stats-summary"></div>
+
+                        <div class="cert-supervision">
+                            <div class="cert-supervision-label">تحت إشراف وتصميم</div>
+                            <div class="cert-supervision-name">أ/ عبد الرحمن عبد الله &nbsp;•&nbsp; <span class="chem">01021779644</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="share-buttons">
+                    <button class="btn-share btn-whatsapp-img" id="btn-share-img" onclick="handleSmartShare()">📤 مشاركة البطاقة كصورة</button>
+                    <button class="btn-share btn-download-img" onclick="downloadResultImage()">📥 حفظ الصورة في الهاتف</button>
+                </div>
+                <div class="share-hint" id="share-hint"></div>
+            </div>
+        </div>
+
+        <div class="designer-footer">
+            مصمم اللعبة: أ/ عبد الرحمن عبد الله &nbsp;|&nbsp; <span class="chem">01021779644</span>
+        </div>
+    </div>
+
+    <!-- الآلة الحاسبة العلمية المطورة -->
+    <div class="calculator-modal" id="calculator-modal">
+        <div class="calc-header">
+            <span>🧮 آلة حاسبة الكيمياء (كسر + أس)</span>
+            <button class="calc-close" onclick="toggleCalculator()">✖</button>
+        </div>
+
+        <input type="text" id="calc-display" class="calc-display" readonly value="0">
+
+        <div class="fraction-box" id="fraction-box">
+            <input type="text" id="frac-num" class="frac-input active-part" placeholder="البسط" readonly onclick="setActiveFrac('num')">
+            <div class="frac-line"></div>
+            <input type="text" id="frac-den" class="frac-input" placeholder="المقام" readonly onclick="setActiveFrac('den')">
+        </div>
+
+        <div class="calc-keys">
+            <button class="calc-btn sci" onclick="toggleFractionMode()">a/b كسر</button>
+            <button class="calc-btn sci" onclick="insertTenPower()">×10ˣ</button>
+            <button class="calc-btn clear" onclick="calcClear()">C</button>
+            <button class="calc-btn op" onclick="calcBackspace()">⌫</button>
+
+            <button class="calc-btn" onclick="calcInput('7')">7</button>
+            <button class="calc-btn" onclick="calcInput('8')">8</button>
+            <button class="calc-btn" onclick="calcInput('9')">9</button>
+            <button class="calc-btn op" onclick="calcInput('/')">÷</button>
+
+            <button class="calc-btn" onclick="calcInput('4')">4</button>
+            <button class="calc-btn" onclick="calcInput('5')">5</button>
+            <button class="calc-btn" onclick="calcInput('6')">6</button>
+            <button class="calc-btn op" onclick="calcInput('*')">×</button>
+
+            <button class="calc-btn" onclick="calcInput('1')">1</button>
+            <button class="calc-btn" onclick="calcInput('2')">2</button>
+            <button class="calc-btn" onclick="calcInput('3')">3</button>
+            <button class="calc-btn op" onclick="calcInput('-')">-</button>
+
+            <button class="calc-btn" onclick="calcInput('0')">0</button>
+            <button class="calc-btn op" onclick="calcInput('.')">.</button>
+            <button class="calc-btn op" onclick="calcInput('+')">+</button>
+            <button class="calc-btn eq" onclick="calcCalculate()">=</button>
+        </div>
+    </div>
+
+    <script>
+        let audioCtx;
+        function getAudioContext() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function playSound(type) {
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+                if (type === 'correct') {
+                    [659.25, 880].forEach((freq, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.1);
+                        gain.gain.setValueAtTime(0, now + i * 0.1);
+                        gain.gain.linearRampToValueAtTime(0.16, now + i * 0.1 + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.25);
+                        osc.connect(gain); gain.connect(ctx.destination);
+                        osc.start(now + i * 0.1); osc.stop(now + i * 0.1 + 0.25);
+                    });
+                } else if (type === 'wrong') {
+                    [160, 120].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+                        gain.gain.setValueAtTime(0.18, now + idx * 0.12);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.12 + 0.12);
+                        osc.connect(gain); gain.connect(ctx.destination);
+                        osc.start(now + idx * 0.12); osc.stop(now + idx * 0.12 + 0.12);
+                    });
+                } else if (type === 'win') {
+                    [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.1);
+                        gain.gain.setValueAtTime(0, now + idx * 0.1);
+                        gain.gain.linearRampToValueAtTime(0.14, now + idx * 0.1 + 0.03);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.35);
+                        osc.connect(gain); gain.connect(ctx.destination);
+                        osc.start(now + idx * 0.1); osc.stop(now + idx * 0.1 + 0.35);
+                    });
+                }
+            } catch (e) {}
+        }
+
+        // الأسئلة الـ 12 بدون أقواس كاشفة في الخيارات الصحيحة
+        const baseQuestions = [
+            {
+                q: 'حجم غاز الأكسجين عند (<span class="chem">STP</span>) الناتج عن انحلال <span class="chem">5 mol</span> من نترات البوتاسيوم تبعاً للمعادلة: <span class="chem">2KNO<sub>3(s)</sub> &rarr; 2KNO<sub>2(s)</sub> + O<sub>2(g)</sub></span> يساوي ........',
+                options: [
+                    '<span class="chem">56 L</span>',
+                    '<span class="chem">112 L</span>',
+                    '<span class="chem">22.4 L</span>',
+                    '<span class="chem">44.8 L</span>'
+                ],
+                ans: 0
+            },
+            {
+                q: 'توصل العالم ........ لمبدأ عدم التأكد (أنه يستحيل عملياً تحديد مكان وسرعة الإلكترون معاً بدقة).',
+                options: [
+                    'هايزنبرج',
+                    'شرودنجر',
+                    'بور',
+                    'رذرفورد'
+                ],
+                ans: 0
+            },
+            {
+                q: 'عنصر عدده الذري <span class="chem">14</span> تتوزع إلكتروناته في ........ أوربيتال.',
+                options: [
+                    '<span class="chem">8</span>',
+                    '<span class="chem">7</span>',
+                    '<span class="chem">12</span>',
+                    '<span class="chem">16</span>'
+                ],
+                ans: 0
+            },
+            {
+                q: 'أعداد الكم الأربعة لآخر إلكترون في المستوى الفرعي (<span class="chem">3p<sup>4</sup></span>) هي ........',
+                options: [
+                    '<span class="chem">n = 3 , l = 1 , m<sub>l</sub> = -1 , m<sub>s</sub> = -1/2</span>',
+                    '<span class="chem">n = 3 , l = 1 , m<sub>l</sub> = +1 , m<sub>s</sub> = +1/2</span>',
+                    '<span class="chem">n = 3 , l = 1 , m<sub>l</sub> = 0 , m<sub>s</sub> = -1/2</span>',
+                    '<span class="chem">n = 3 , l = 2 , m<sub>l</sub> = -1 , m<sub>s</sub> = -1/2</span>'
+                ],
+                ans: 0
+            },
+            {
+                q: 'تُستخدم مادة كبريتيد الخارصين (<span class="chem">ZnS</span>) في تجربة رذرفورد لأنها ........',
+                options: [
+                    'تُحدث وميضاً عند اصطدام جسيمات ألفا بها فتُحدد موضعها',
+                    'تُطلق أشعة المهبط عند تسخينها',
+                    'تمتص جسيمات ألفا وتمنع نفاذها',
+                    'تُحول جسيمات ألفا إلى إلكترونات'
+                ],
+                ans: 0
+            },
+            {
+                q: 'المصطلح العلمي الدال على: "طيف ذري مكون من عدد صغير محدد من خطوط ملونة تفصل بينها مسافات معتمة" هو ........',
+                options: [
+                    'الطيف الخطي',
+                    'الطيف المستمر',
+                    'السحابة الإلكترونية',
+                    'أشعة المهبط'
+                ],
+                ans: 0
+            },
+            {
+                q: 'المصطلح العلمي الدال على: "عدد الكم المستخدم في تحديد مستويات الطاقة الفرعية في كل مستوى طاقة رئيسي" هو عدد الكم ........',
+                options: [
+                    'الثانوي (<span class="chem">l</span>)',
+                    'الرئيسي (<span class="chem">n</span>)',
+                    'المغناطيسي (<span class="chem">m<sub>l</sub></span>)',
+                    'المغزلي (<span class="chem">m<sub>s</sub></span>)'
+                ],
+                ans: 0
+            },
+            {
+                q: 'تختلف النظرية الذرية الحديثة عن نموذج بور في مفهومنا لحركة الإلكترون، حيث ترى النظرية الحديثة أن الإلكترون ........',
+                options: [
+                    'يتحرك في سحابة إلكترونية في الأبعاد الثلاثة',
+                    'يدور في مدارات دائرية مسطحة ثابتة البعد عن النواة',
+                    'جسيم مادي فقط ليس له خواص موجية',
+                    'يمكن تحديد مكانه وسرعته بدقة تامة في نفس اللحظة'
+                ],
+                ans: 0
+            },
+            {
+                q: 'التوزيع الإلكتروني الصحيح لذرة النحاس (<span class="chem"><sub>29</sub>Cu</span>) باستخدام أقرب غاز خامل هو ........',
+                options: [
+                    '<span class="chem">[Ar<sub>18</sub>] 4s<sup>1</sup>, 3d<sup>10</sup></span>',
+                    '<span class="chem">[Ar<sub>18</sub>] 4s<sup>2</sup>, 3d<sup>9</sup></span>',
+                    '<span class="chem">[Ar<sub>18</sub>] 4s<sup>1</sup>, 3d<sup>9</sup></span>',
+                    '<span class="chem">[Ne<sub>10</sub>] 4s<sup>1</sup>, 3d<sup>10</sup></span>'
+                ],
+                ans: 0
+            },
+            {
+                q: 'عينة من كربونات الصوديوم (<span class="chem">Na<sub>2</sub>CO<sub>3</sub></span>) كتلتها <span class="chem">265 g</span>، فإن عدد أيونات الصوديوم (<span class="chem">Na<sup>+</sup></span>) الناتجة عن ذوبانها في الماء علماً بأن [<span class="chem">Na = 23 , C = 12 , O = 16</span>] يساوي ........',
+                options: [
+                    '<span class="chem">3.01 × 10<sup>24</sup></span> أيون',
+                    '<span class="chem">1.505 × 10<sup>24</sup></span> أيون',
+                    '<span class="chem">6.02 × 10<sup>23</sup></span> أيون',
+                    '<span class="chem">1.204 × 10<sup>24</sup></span> أيون'
+                ],
+                ans: 0
+            },
+            {
+                q: 'استنتج العالم رذرفورد من ارتداد نسبة ضئيلة جداً من جسيمات ألفا عند سقوطها على رقيقة الذهب وجود ........',
+                options: [
+                    'جزء صغير جداً كثافته كبيرة تتركز فيه معظم كتلة الذرة',
+                    'فراغ شاسع في معظم حجم الذرة',
+                    'شحنة سالبة للنواة تجذب جسيمات ألفا',
+                    'إلكترونات تدور في مستويات طاقة محددة'
+                ],
+                ans: 0
+            },
+            {
+                q: 'مركب صيغته الأولية (<span class="chem">CH<sub>2</sub></span>) والكتلة المولية للمركب <span class="chem">28 g/mol</span>، فتكون صيغته الجزيئية علماً بأن [<span class="chem">C = 12 , H = 1</span>] هي ........',
+                options: [
+                    '<span class="chem">C<sub>2</sub>H<sub>4</sub></span>',
+                    '<span class="chem">CH<sub>2</sub></span>',
+                    '<span class="chem">C<sub>3</sub>H<sub>6</sub></span>',
+                    '<span class="chem">C<sub>4</sub>H<sub>8</sub></span>'
+                ],
+                ans: 0
+            }
+        ];
+
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function prepareRandomizedQuestions() {
+            const shuffledQs = shuffleArray(baseQuestions);
+            return shuffledQs.map(item => {
+                const optionsWithFlag = item.options.map((optText, idx) => ({
+                    text: optText,
+                    isCorrect: idx === item.ans
+                }));
+                const shuffledOpts = shuffleArray(optionsWithFlag);
+                return {
+                    q: item.q,
+                    options: shuffledOpts.map(o => o.text),
+                    ans: shuffledOpts.findIndex(o => o.isCorrect)
+                };
+            });
+        }
+
+        let quizQuestions = [];
+        let teamName = "";
+        let teamMembers = "";
+        let currentQ = 0;
+        let score = 0;
+        let correctCount = 0;
+
+        let totalTimeLeft = 720;
+        let timerInterval;
+        let isFrozen = false;
+        let freezeTimeout;
+        let isDoubleActive = false;
+        let used5050 = false;
+        let usedFreeze = false;
+        let usedDouble = false;
+        let isAnswered = false;
+        let preGeneratedImageFile = null;
+        let preGeneratedDataUrl = null;
+        const letters = ["أ", "ب", "ج", "د"];
+
+        function setTheme(theme) {
+            document.body.className = `theme-${theme}`;
+            document.querySelectorAll(".theme-btn").forEach(btn => btn.classList.remove("active"));
+            document.getElementById(`btn-theme-${theme}`).classList.add("active");
+        }
+
+        function formatTime(seconds) {
+            const m = Math.floor(seconds / 60);
+            const s = seconds % 60;
+            return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }
+
+        function startQuiz() {
+            const nameInput = document.getElementById("team-name-input").value.trim();
+            const membersInput = document.getElementById("team-members-input").value.trim();
+
+            if (!nameInput) {
+                alert("من فضلك اكتب اسم الفريق أولاً!");
+                return;
+            }
+
+            teamName = nameInput;
+            teamMembers = membersInput || "أبطال الكيمياء";
+            quizQuestions = prepareRandomizedQuestions();
+            currentQ = 0;
+            score = 0;
+            correctCount = 0;
+            totalTimeLeft = 720;
+            isFrozen = false;
+            isDoubleActive = false;
+            used5050 = false;
+            usedFreeze = false;
+            usedDouble = false;
+
+            document.getElementById("btn-5050").disabled = false;
+            document.getElementById("btn-freeze").disabled = false;
+            document.getElementById("btn-double").disabled = false;
+            document.getElementById("btn-double").classList.remove("active-double");
+
+            document.getElementById("start-screen").classList.add("hidden");
+            document.getElementById("quiz-screen").classList.remove("hidden");
+            document.getElementById("display-team-name").innerText = teamName;
+
+            startGlobalTimer();
+            loadQuestion();
+        }
+
+        function startGlobalTimer() {
+            clearInterval(timerInterval);
+            const timerEl = document.getElementById("timer-display");
+            timerEl.innerText = `⏱️ ${formatTime(totalTimeLeft)}`;
+
+            timerInterval = setInterval(() => {
+                if (isFrozen) return;
+
+                totalTimeLeft--;
+                timerEl.innerText = `⏱️ ${formatTime(totalTimeLeft)}`;
+
+                if (totalTimeLeft <= 60) {
+                    timerEl.classList.add("danger");
+                }
+
+                if (totalTimeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz(true);
+                }
+            }, 1000);
+        }
+
+        function use5050() {
+            if (used5050 || isAnswered) return;
+            used5050 = true;
+            document.getElementById("btn-5050").disabled = true;
+
+            const qObj = quizQuestions[currentQ];
+            const allBtns = Array.from(document.querySelectorAll(".option-btn"));
+            const wrongIndices = [0, 1, 2, 3].filter(i => i !== qObj.ans);
+            const toHide = shuffleArray(wrongIndices).slice(0, 2);
+
+            toHide.forEach(idx => {
+                allBtns[idx].classList.add("hidden-opt");
+            });
+        }
+
+        function useFreeze() {
+            if (usedFreeze) return;
+            usedFreeze = true;
+            isFrozen = true;
+            document.getElementById("btn-freeze").disabled = true;
+
+            const timerEl = document.getElementById("timer-display");
+            timerEl.classList.add("frozen");
+            timerEl.innerText = `❄️ مجمد`;
+
+            clearTimeout(freezeTimeout);
+            freezeTimeout = setTimeout(() => {
+                isFrozen = false;
+                timerEl.classList.remove("frozen");
+                timerEl.innerText = `⏱️ ${formatTime(totalTimeLeft)}`;
+            }, 60000);
+        }
+
+        function useDouble() {
+            if (usedDouble || isAnswered) return;
+            usedDouble = true;
+            isDoubleActive = true;
+            const btn = document.getElementById("btn-double");
+            btn.disabled = true;
+            btn.classList.add("active-double");
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            isDoubleActive = false;
+            document.getElementById("btn-double").classList.remove("active-double");
+            calcClear();
+
+            const qObj = quizQuestions[currentQ];
+            document.getElementById("q-counter").innerText = `${currentQ + 1}/${quizQuestions.length}`;
+            document.getElementById("score-val").innerText = score;
+            document.getElementById("progress-fill").style.width = `${(currentQ / quizQuestions.length) * 100}%`;
+            document.getElementById("question-text").innerHTML = `${currentQ + 1}. ${qObj.q}`;
+
+            const feedback = document.getElementById("feedback-banner");
+            feedback.style.display = "none";
+            document.getElementById("btn-next").style.display = "none";
+
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerHTML = `<span class="option-letter">${letters[idx]}</span> <span>${opt}</span>`;
+                btn.onclick = () => handleAnswer(idx, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(selectedIdx, selectedBtn) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const qObj = quizQuestions[currentQ];
+            const allBtns = document.querySelectorAll(".option-btn");
+            allBtns.forEach(b => b.disabled = true);
+
+            const feedback = document.getElementById("feedback-banner");
+            feedback.style.display = "block";
+
+            if (selectedIdx === qObj.ans) {
+                selectedBtn.classList.add("correct");
+                const pointsEarned = isDoubleActive ? 20 : 10;
+                score += pointsEarned;
+                correctCount++;
+                playSound('correct');
+
+                feedback.style.background = "rgba(16, 185, 129, 0.15)";
+                feedback.style.color = "#10b981";
+                feedback.innerText = isDoubleActive
+                    ? `⚡ ضربة معلم ناجحة! +20 نقطة مضاعفة`
+                    : `✅ إجابة صحيحة! +10 نقاط للفريق`;
+            } else {
+                selectedBtn.classList.add("wrong");
+                allBtns[qObj.ans].classList.add("correct");
+                playSound('wrong');
+
+                if (isDoubleActive) {
+                    score = Math.max(0, score - 5);
+                    feedback.style.background = "rgba(239, 68, 68, 0.15)";
+                    feedback.style.color = "#f87171";
+                    feedback.innerText = `❌ ضربة معلم خاطئة (-5 نقاط)! الصواب: (${letters[qObj.ans]})`;
+                } else {
+                    feedback.style.background = "rgba(239, 68, 68, 0.15)";
+                    feedback.style.color = "#f87171";
+                    feedback.innerText = `❌ إجابة غير صحيحة! الصواب هو (${letters[qObj.ans]})`;
+                }
+            }
+
+            document.getElementById("score-val").innerText = score;
+            document.getElementById("btn-next").style.display = "block";
+        }
+
+        function nextQuestion() {
+            currentQ++;
+            if (currentQ < quizQuestions.length) {
+                loadQuestion();
+            } else {
+                finishQuiz(false);
+            }
+        }
+
+        function finishQuiz(isTimeOut) {
+            clearInterval(timerInterval);
+            clearTimeout(freezeTimeout);
+            document.getElementById("calculator-modal").style.display = "none";
+            playSound('win');
+
+            const timeBonus = isTimeOut ? 0 : Math.floor(totalTimeLeft / 30);
+            score += timeBonus;
+
+            document.getElementById("quiz-screen").classList.add("hidden");
+            document.getElementById("end-screen").style.display = "block";
+
+            document.getElementById("cert-team-name").innerText = `فريق: ${teamName}`;
+            document.getElementById("cert-team-members").innerText = `الأعضاء: ${teamMembers}`;
+            document.getElementById("final-score-val").innerText = `${score} نقطة`;
+            document.getElementById("stats-summary").innerText =
+                `إجابات صحيحة: ${correctCount}/${quizQuestions.length}  |  بونص الوقت المتبقي: +${timeBonus}`;
+
+            if (correctCount >= 9) {
+                confetti({ particleCount: 120, spread: 80 });
+            } else if (correctCount >= 6) {
+                confetti({ particleCount: 60, spread: 60 });
+            }
+
+            setTimeout(prepareCardImageInBackground, 400);
+        }
+
+        async function prepareCardImageInBackground() {
+            try {
+                const card = document.getElementById("export-card");
+                const canvas = await html2canvas(card, {
+                    scale: 2.5,
+                    useCORS: true,
+                    backgroundColor: "#0f172a"
+                });
+                preGeneratedDataUrl = canvas.toDataURL("image/png");
+                canvas.toBlob((blob) => {
+                    if (blob) {
+                        preGeneratedImageFile = new File([blob], `فريق_${teamName.replace(/\s+/g, '_')}.png`, {
+                            type: "image/png"
+                        });
+                    }
+                }, "image/png");
+            } catch (e) {}
+        }
+
+        function isMobileDevice() {
+            return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        }
+
+        async function handleSmartShare() {
+            const hintEl = document.getElementById("share-hint");
+
+            if (!preGeneratedImageFile || !preGeneratedDataUrl) {
+                await prepareCardImageInBackground();
+            }
+
+            if (isMobileDevice() && navigator.share && preGeneratedImageFile) {
+                try {
+                    await navigator.share({
+                        files: [preGeneratedImageFile],
+                        title: "نتيجة تحدي الفرق - أ/ عبد الرحمن عبد الله"
+                    });
+                    return;
+                } catch (err) {
+                    if (err.name === "AbortError") return;
+                }
+            }
+
+            downloadResultImage();
+            if (isMobileDevice()) {
+                hintEl.innerHTML = "✅ تم حفظ بطاقة الفريق في الاستوديو! افتح واتساب وأرسل الصورة.";
+            } else {
+                hintEl.innerText = "✅ تم تحميل بطاقة الفريق كصورة على جهازك!";
+            }
+        }
+
+        function downloadResultImage() {
+            if (preGeneratedDataUrl) {
+                const link = document.createElement("a");
+                link.download = `فريق_${teamName}.png`;
+                link.href = preGeneratedDataUrl;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+        }
+
+        // ==========================================
+        // دوال الآلة الحاسبة العلمية
+        // ==========================================
+        let calcVal = "0";
+        let isFractionMode = false;
+        let activeFracPart = "num";
+        let fracNumVal = "";
+        let fracDenVal = "";
+        let justCalculated = false;
+
+        function toggleCalculator() {
+            const modal = document.getElementById("calculator-modal");
+            modal.style.display = modal.style.display === "block" ? "none" : "block";
+        }
+
+        function toggleFractionMode() {
+            isFractionMode = !isFractionMode;
+            const stdDisplay = document.getElementById("calc-display");
+            const fracBox = document.getElementById("fraction-box");
+
+            if (isFractionMode) {
+                stdDisplay.style.display = "none";
+                fracBox.style.display = "block";
+                fracNumVal = (calcVal !== "0" && !justCalculated) ? calcVal : "";
+                fracDenVal = "";
+                justCalculated = false;
+                setActiveFrac("num");
+                updateFracInputs();
+            } else {
+                fracBox.style.display = "none";
+                stdDisplay.style.display = "block";
+            }
+        }
+
+        function setActiveFrac(part) {
+            activeFracPart = part;
+            document.getElementById("frac-num").classList.toggle("active-part", part === "num");
+            document.getElementById("frac-den").classList.toggle("active-part", part === "den");
+        }
+
+        function updateFracInputs() {
+            document.getElementById("frac-num").value = fracNumVal;
+            document.getElementById("frac-den").value = fracDenVal;
+        }
+
+        function insertTenPower() {
+            justCalculated = false;
+            if (isFractionMode) {
+                if (activeFracPart === "num") {
+                    fracNumVal = (fracNumVal === "" ? "10^" : fracNumVal + "×10^");
+                } else {
+                    fracDenVal = (fracDenVal === "" ? "10^" : fracDenVal + "×10^");
+                }
+                updateFracInputs();
+            } else {
+                if (calcVal === "0" || calcVal === "خطأ") {
+                    calcVal = "10^";
+                } else {
+                    calcVal += "×10^";
+                }
+                document.getElementById("calc-display").value = calcVal;
+            }
+        }
+
+        function calcInput(char) {
+            const isOperator = ['+', '-', '*', '/'].includes(char);
+
+            if (isFractionMode) {
+                if (activeFracPart === "num") {
+                    fracNumVal += char;
+                } else {
+                    fracDenVal += char;
+                }
+                updateFracInputs();
+            } else {
+                if (justCalculated && !isOperator) {
+                    calcVal = (char === ".") ? "0." : char;
+                    justCalculated = false;
+                } else {
+                    justCalculated = false;
+                    if ((calcVal === "0" || calcVal === "خطأ") && !isOperator && char !== ".") {
+                        calcVal = char;
+                    } else {
+                        calcVal += char;
+                    }
+                }
+                document.getElementById("calc-display").value = calcVal;
+            }
+        }
+
+        function calcClear() {
+            calcVal = "0";
+            fracNumVal = "";
+            fracDenVal = "";
+            isFractionMode = false;
+            justCalculated = false;
+            document.getElementById("fraction-box").style.display = "none";
+            document.getElementById("calc-display").style.display = "block";
+            document.getElementById("calc-display").value = "0";
+        }
+
+        function calcBackspace() {
+            justCalculated = false;
+            if (isFractionMode) {
+                if (activeFracPart === "num") {
+                    fracNumVal = fracNumVal.slice(0, -1);
+                } else {
+                    fracDenVal = fracDenVal.slice(0, -1);
+                }
+                updateFracInputs();
+            } else {
+                calcVal = calcVal.slice(0, -1);
+                if (calcVal === "") calcVal = "0";
+                document.getElementById("calc-display").value = calcVal;
+            }
+        }
+
+        function evalMathExpression(expr) {
+            let clean = expr
+                .replace(/×/g, "*")
+                .replace(/÷/g, "/")
+                .replace(/\^/g, "**");
+            return Function('"use strict";return (' + clean + ')')();
+        }
+
+        function calcCalculate() {
+            try {
+                let res;
+                if (isFractionMode) {
+                    if (!fracNumVal || !fracDenVal) return;
+                    const numResult = evalMathExpression(fracNumVal);
+                    const denResult = evalMathExpression(fracDenVal);
+                    if (denResult === 0) throw new Error("Div by zero");
+                    res = numResult / denResult;
+
+                    isFractionMode = false;
+                    document.getElementById("fraction-box").style.display = "none";
+                    document.getElementById("calc-display").style.display = "block";
+                } else {
+                    res = evalMathExpression(calcVal);
+                }
+
+                if (Math.abs(res) >= 1e9 || (Math.abs(res) > 0 && Math.abs(res) < 1e-4)) {
+                    calcVal = res.toExponential(3).replace("e+", "×10^").replace("e", "×10^");
+                } else {
+                    calcVal = String(Number(res.toFixed(4)));
+                }
+                justCalculated = true;
+                document.getElementById("calc-display").value = calcVal;
+            } catch (err) {
+                isFractionMode = false;
+                justCalculated = false;
+                document.getElementById("fraction-box").style.display = "none";
+                document.getElementById("calc-display").style.display = "block";
+                document.getElementById("calc-display").value = "خطأ";
+                calcVal = "0";
+            }
+        }
+
+        window.onload = () => {
+            setTheme('dark');
+            document.body.addEventListener('click', () => getAudioContext(), { once: true });
+        };
+    </script>
+</body>
+</html>
